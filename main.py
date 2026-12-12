@@ -306,6 +306,16 @@ def test():
     result = ""
     return render_template('___test.html', result=result)
 
+@app.route("/igicam/privacy", methods=['GET'])
+def igicam_privacy():
+    return render_template("igicam_privacy.html")
+
+@app.route("/igicam/readme", methods=['GET'])
+def igicam_readme():
+    return render_template("igicam_readme.html")
+
+
+
 if __name__ == '__main__':
     app.run(debug=True)
 

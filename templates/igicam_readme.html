@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500&display=swap" rel="stylesheet">
+<title>igiCam Readme</title>
+<style>
+:root {
+  --bg: #14161b; --panel: #23262d; --border: #e8e8e8;
+  --amber: #f2c94c; --text: #ffffff; --muted: #b8bcc6;
+}
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: Roboto, "Segoe UI", Arial, sans-serif; line-height: 1.6;
+}
+.wrap { max-width: 640px; margin: 0 auto; padding: 32px 16px; }
+
+.header, .panel {
+  position: relative; overflow: hidden;
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 28px;
+}
+.header { padding: 20px 24px; margin-bottom: 20px; }
+.panel  { padding: 8px 24px 20px; }
+.header > *:not(.bg-graph) { position: relative; }
+
+.bg-graph {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0.12; pointer-events: none;
+}
+.bg-graph polyline {
+  fill: none; stroke: var(--amber); stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.brand { font-family: "Exo 2", sans-serif; letter-spacing: 0.14em; font-size: 22px; margin: 0; }
+.brand .dot {
+  display: inline-block; width: 12px; height: 12px;
+  background: var(--amber); border-radius: 50%; margin-right: 12px;
+}
+.date { font-family: "Roboto Mono", Menlo, monospace; color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+h2 { color: var(--amber); font-size: 18px; font-weight: 500; margin: 20px 0 4px; }
+p { margin: 0; }
+a { color: var(--amber); }
+code { word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <svg class="bg-graph" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+  <polyline points="0,40 20,38 40,41 60,37 80,39 100,36 120,40 140,35 160,38
+                    180,37 200,39 220,34 240,38 260,36 280,39 300,37" />
+</svg>
+    <p class="brand"><span class="dot"></span>igiCam Readme</p>
+    <p class="date">Version 1.0/p>
+  </div>
+
+  <div class="panel">
+     <h2>What is igiCam?</h2>
+     <p>Give your old phone new life as a live security camera. You likely have one you already tossed in the drawer
+          and forgotten about. But that old phone has a better sensor and better processor than most cheap IP cameras. <br><br> You also have Wi-Fi,
+            a screen for setting up and a backup battery in case power fails.<br><br>
+              Instead of becoming e-waste, you can extend the phone's service life by a few years.</p>
+
+    <h2>How it works</h2>
+    <p>igiCam sends your phone's onboard camera to a server. The server will let you watch it in VLC, a web browser, or your camera software.</p>
+    <p>Phone (igiCam) -> Server -> VLC / browser / camera software </p>
+
+    <h2>Quick Start</h2>
+    <p>1. Install a server on a computer (see Servers section). MediaMtx is the easiest.</p>
+    <p>2. In igiCam, set <strong>Destination</strong> to the computer's IP (e.g. 192.168.1.50) and <strong>Port</strong> to <strong>8554</strong>.</p>
+    <p>3. Tap <strong> Start Stream</strong>.</p>
+    <p>4. Open the <strong>RTSP URL</strong> in VLC or your camera software. </p>
+    <p>5. Open the <strong>HTTP URL</strong> in the web browser of your choice. </p>
+
+    <h2>Mounting</h2>
+    <p>Start the stream, turn the phone so <strong>the top points left</strong> and mount it. Tap the screen to bring the controls back.</p>
+
+    <h2>Settings</h2>
+    <p>Options available to you are: </p>
+    <p><strong>Resolution: </strong>480p, 720p, 1080p</p>
+    <p><strong>Bitrate: </strong>1 Mbps, 2 Mbps, 4 Mbps</p>
+    <p><strong>Framerate: </strong>15, 30</p>
+    <p><strong>Username/Password: </strong>These are optional. Fill in both or neither.</p>
+    <p>You must restart the stream for the changes to take effect.</p>
+
+    <h2>Servers</h2>
+    <p>igiCam needs a server to receive the stream. Any of these work: </p>
+    <p><strong>MediaMTX</strong> Easiest. Free, one download, Windows/Mac/Linux/Raspberry Pi</p>
+    <p><strong>go2rtc</strong> Free and small. Also lets you watch in a browser.</p>
+    <p><strong>Frigate</strong> Home security with AI detection (has go2rtc built in).</p>
+    <p><strong>FFmpeg</strong> Record the stream to a file.</p>
+    <p>VLC, web browsers and camera software (Milestone, Genetec, Blue Iris) can't receive the video stream directly. Point the phone at a server, then add the server's URL to them.</p>
+
+    <h2>Watching</h2>
+    <p><strong>VLC</strong> Go to Media -> Open Network Stream. Then type in rtsp://host:8554/stream-id </p>
+    <p><strong>Web browser (MediaMtx)</strong> http://host:8889/stream-id</p>
+    <p><strong>Camera software</strong> Add the RTSP URL as a generic RTSP camera.</p>
+    <p><strong>With a login</strong> rtsp://user:pass@host:8554/stream-id</p>
+
+    <h2>Troubleshooting</h2>
+    <p><strong>Wrong username or password</strong><br>Check what you have set under Options.</p>
+    <p><strong>Connection lost</strong><br>Make sure the server is running and that the host and port are correct. Press start to resume the stream.</p>
+    <p><strong>Stream stops on network change or when the app is closed</strong><br>This is expected. Press start again. </p>
+    <p><strong>Video upside down</strong><br>Mount the phone with the top pointing left.</p>
+
+
+
+    <h2>Contact</h2>
+    <p>If you have any questions or technical inquiries please email us below:</p>
+
+    <p><a href="mailto:igitoolsnyc@gmail.com">igitoolsnyc@gmail.com</a></p>
+  </div>
+
+</div>
+</body>
+</html>

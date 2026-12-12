@@ -333,6 +333,7 @@ def generate_all():
     show_device_type()
     print(os.getcwd())
 
+generate_all()
 
 
 

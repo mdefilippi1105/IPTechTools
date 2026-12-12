@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500&display=swap" rel="stylesheet">
+<title>igiCam Privacy Policy</title>
+<style>
+ :root {
+  --bg: #14161b; --panel: #23262d; --border: #e8e8e8;
+  --amber: #f2c94c; --text: #ffffff; --muted: #b8bcc6;
+}
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: Roboto, "Segoe UI", Arial, sans-serif; line-height: 1.6;
+}
+.wrap { max-width: 640px; margin: 0 auto; padding: 32px 16px; }
+
+.header, .panel {
+  position: relative; overflow: hidden;
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 28px;
+}
+.header { padding: 20px 24px; margin-bottom: 20px; }
+.panel  { padding: 8px 24px 20px; }
+.header > *:not(.bg-graph) { position: relative; }
+
+.bg-graph {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0.12; pointer-events: none;
+}
+.bg-graph polyline {
+  fill: none; stroke: var(--amber); stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.brand { font-family: "Exo 2", sans-serif; letter-spacing: 0.14em; font-size: 22px; margin: 0; }
+.brand .dot {
+  display: inline-block; width: 12px; height: 12px;
+  background: var(--amber); border-radius: 50%; margin-right: 12px;
+}
+.date { font-family: "Roboto Mono", Menlo, monospace; color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+h2 { color: var(--amber); font-size: 18px; font-weight: 500; margin: 20px 0 4px; }
+p { margin: 0; }
+a { color: var(--amber); }
+code { word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <svg class="bg-graph" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="0,40 20,38 40,41 60,37 80,39 100,36 120,40 140,35 160,38
+                        180,37 200,39 220,34 240,38 260,36 280,39 300,37" />
+      </svg>
+    <p class="brand"><span class="dot"></span>igiCam</p>
+      <p class="date">Privacy policy · Effective 12/11/2026</p>
+
+  </div>
+
+  <div class="panel">
+     <h2>What do we do with your data?</h2>
+     <p> We believe strongly in data privacy. igiCam has no telemetry, analytics or tracking. </p>
+
+    <h2>What igiCam does</h2>
+    <p>igiCam streams your phone's camera to a server you choose.</p>
+
+    <h2>Camera</h2>
+    <p>Used only while you are streaming. Video goes straight to the server you enter. Nothing is recorded or saved on your phone.</p>
+
+    <h2>Your settings</h2>
+    <p>Server address, port, username, password and video settings are saved only on your phone. Uninstalling the app deletes them.</p>
+
+    <h2>igiCam relay</h2>
+    <p>If you use our relay (relay.iptechtools.com), your video passes through our server so viewers can watch it. We don't record or store it. The server keeps basic connection logs (IP address, time, stream ID) for security, for up to 30 days.</p>
+
+    <h2>Contact</h2>
+    <p>If you have any questions or technical inquiries please email us below:</p>
+
+    <p><a href="mailto:igitoolsnyc@gmail.com">igitoolsnyc@gmail.com</a></p>
+  </div>
+
+</div>
+</body>
+</html>
