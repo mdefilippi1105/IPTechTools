@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>igiCam Live - {{ stream_id }}</title>   <!-- tab title shows the stream ID -->
+  <!-- hls.js: plays HLS in browsers without native support -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+</head>
+<body style="background:#000; margin:0;">
+
+  <!-- camera box: black cell, amber border, 16:9 -->
+  <div style="max-width:960px; margin:16px auto; position:relative; background:#0a0806;
+      border:1px solid #BA7517; border-radius:8px; overflow:hidden; aspect-ratio:16/9;
+      display:flex; align-items:center; justify-content:center;">
+
+    <!-- the video the stream plays in -->
+    <video id="video" muted autoplay playsinline style="width:100%; height:100%; object-fit:cover;"></video>
+
+    <!-- CAM badge, top-left -->
+    <span style="position:absolute; top:8px; left:8px; font-size:10px; color:#EF9F27;
+        font-family:monospace; opacity:.7;">CAM-{{ stream_id }}</span>
+
+    <!-- bottom bar: name on the left, status on the right -->
+    <div style="position:absolute; bottom:0; left:0; right:0; padding:6px 10px;
+        background:linear-gradient(transparent,rgba(0,0,0,.9));
+        display:flex; align-items:center; justify-content:space-between;">
+      <span style="font-size:12px; font-weight:500; color:#FAC775; font-family:monospace;">igiCam</span>
+      <span id="status" style="display:flex; align-items:center; gap:5px; font-size:11px;
+          font-family:monospace; color:#EF9F27;">
+        <span id="dot" style="width:6px; height:6px; border-radius:50%; background:#EF9F27;
+            display:inline-block;"></span>
+        <span id="label">CONNECTING</span>
+      </span>
+    </div>
+  </div>
+
+<script>
+  const url = "{{ hls_url }} "; // stream address from flask
+  const video = document.getElementById("video");
+
+  // switch status badge: green live - red offline
+  function setStatus(live) {
+    const color = live ? "#5DCAA5" : "#E24B4A";
+    document.getElementById("status").style.color = color;
+    document.getElementById("dot").style.background = color;
+    document.getElementById("label").textContent = live ? "LIVE" : "OFFLINE";
+  }
+
+
+if (Hls.isSupported()) {
+const hls = new Hls();
+hls.loadSource(url);
+hls.attachMedia(video);
+hls.on(Hls.Events.MANIFEST_PARSED, () => setStatus(true));   // stream found
+      hls.on(Hls.Events.ERROR, (e, data) => {       // stream missing or dropped
+        if (data.fatal) setStatus(false);
+      });
+    } else {                                        // Safari / iPhone play HLS natively
+      video.src = url;
+      video.addEventListener("playing", () => setStatus(true));
+      video.addEventListener("error", () => setStatus(false));
+    }
+</script>
+</body>
+</html>

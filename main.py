@@ -9,7 +9,7 @@ import time
 import cv2
 import requests
 from django.db.models.functions import NullIf
-from flask import Flask, request, render_template_string, render_template
+from flask import Flask, request, render_template_string, render_template, abort
 import os
 import paramiko
 import socket
@@ -18,6 +18,8 @@ import pandas as pd
 import utils.dashboard as dash
 import ipaddress
 import subprocess
+import re
+
 
 
 ###################################
@@ -313,6 +315,16 @@ def igicam_privacy():
 @app.route("/igicam/readme", methods=['GET'])
 def igicam_readme():
     return render_template("igicam_readme.html")
+
+# e.g. https://www.igitools.com/live/ab3kx9qz
+@app.route("/live/<stream_id>")
+def live(stream_id):
+    # only allow real igiCam IDs - 8 chars a-z 2-9
+    if not re.fullmatch(r"[a-z2-9]{8}", stream_id):
+        abort(404)
+    # build the hls address ont he relay for this stream
+    hls_url = f"https://relay.iptechtools.com:8888/{stream_id}/index.m3u8"
+    return render_template("live.html", hls_url=hls_url, stream_id=stream_id)
 
 
 
